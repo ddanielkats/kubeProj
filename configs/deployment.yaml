@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: streamlit-deployment
+  name: mydep
   labels:
     app: streamlit
 spec:
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: dockerproj-app:latest
+        image: localhost:5001/stapp:latest
         ports:
-        - containerPort: 8150
+        - containerPort: 8501
         imagePullPolicy: IfNotPresent

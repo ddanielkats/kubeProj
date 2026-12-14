@@ -1,11 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: nginx-service
+  name: service
 spec:
+  #clusterIP: 10.96.0.10
   selector:
     app: streamlit
+  #type: ClusterIP
   ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 8150
+    - port: 80
+      targetPort: 8501
+      #nodePort:: 35010
