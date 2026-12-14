@@ -1,0 +1,3 @@
+#reference https://kind.sigs.k8s.io/docs/user/local-registry/
+#kind load docker-image dockerproj-app:latest
+#docker exec -it 8e6406f17ca8 crictl images

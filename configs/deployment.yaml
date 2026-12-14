@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: ../appshit/streamlit_image.dockerfile
+        image: dockerproj-app:latest
         ports:
         - containerPort: 8150
-        imagePullPolicy: Always
+        imagePullPolicy: IfNotPresent
