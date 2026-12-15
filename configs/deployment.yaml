@@ -3,20 +3,20 @@ kind: Deployment
 metadata:
   name: mydep
   labels:
-    app: streamlit
+    app: {{ values.appName }}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: streamlit
+      app: {{ values.appName }}
   template:
     metadata:
       labels:
-        app: streamlit
+        app: {{ values.appName }}
     spec:
       containers:
       - name: app
-        image: localhost:5001/stapp:latest
+        image: "{{values.image.name}}:{{values.image.tag}}" 
         ports:
         - containerPort: 8501
         imagePullPolicy: IfNotPresent

@@ -5,7 +5,7 @@ metadata:
 spec:
   #clusterIP: 10.96.0.10
   selector:
-    app: streamlit
+    app: {{ values.appName }}
   #type: ClusterIP
   ports:
     - port: 80

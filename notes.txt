@@ -9,3 +9,6 @@
 
 kubectl apply -f ./configs/deployment.yaml
 #kubectl delete -f ./configs/deployment.yaml
+
+
+#kubectl port-forward --address localhost pod/mydep-68557d7db-cvgfj 3000:8501
