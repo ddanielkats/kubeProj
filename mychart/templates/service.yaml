@@ -3,9 +3,10 @@ kind: Service
 metadata:
   name: service
 spec:
+  type: NodePort
   #clusterIP: 10.96.0.10
   selector:
-    app: streamlit
+    app: {{.Values.appName}}
   #type: ClusterIP
   ports:
     - port: 80

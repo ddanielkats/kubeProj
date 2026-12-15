@@ -1,5 +1,5 @@
 appName: streamlit
 
-image: 
-  name: localhost:5001/stapp
-  tag: latest
+containerPath: ./vol/data_test:/var/lib/postgresql/data
+image: docker.io/library/stapp:latest
+#image: stapp:latest

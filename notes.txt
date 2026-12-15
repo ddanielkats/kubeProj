@@ -1,14 +1,15 @@
+#kind create cluster --config=./cluster.yaml
 #kind delete cluster
-#reference https://kind.sigs.k8s.io/docs/user/local-registry/
-#kind load docker-image dockerproj-app:latest
+#kubectl port-forward --address localhost pod/mydep-68557d7db-cvgfj 3000:8501
+
 #control plane
 #docker exec -it 808fa9421047 crictl images
-#registry
-#docker exec -it c3d651af0f74 crictl images
-
+#kind load docker-image stapp:latest
 
 kubectl apply -f ./configs/deployment.yaml
 #kubectl delete -f ./configs/deployment.yaml
 
 
-#kubectl port-forward --address localhost pod/mydep-68557d7db-cvgfj 3000:8501
+#helm install my-release ./mychart
+#helm upgrade my-release ./mychart
+
