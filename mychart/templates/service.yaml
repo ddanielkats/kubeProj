@@ -11,4 +11,4 @@ spec:
   ports:
     - port: 80
       targetPort: 8501
-      #nodePort:: 35010
+      nodePort: 30374
