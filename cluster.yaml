@@ -14,5 +14,7 @@ nodes:
   extraMounts:
   - hostPath: ./data
     containerPath: /var/lib/postgresql/data
+  - hostPath: ./applogs
+    containerPath: /tmp/applogs
 
 

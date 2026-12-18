@@ -15,12 +15,12 @@ def log ():
 
 
 
-
-
 cols = st.columns(4)
 
 with cols[0]:
     st.chat_input("Ask me anything!", key="text1", on_submit=log)
+   
+
 
 with cols[1]:
     st.chat_input("Ask me anything!", key="text2", on_submit=log)
@@ -32,6 +32,7 @@ but1 = st.button("button")
 # Initialization
 if 'but1Pressed' not in st.session_state:
     st.session_state['but1Pressed'] = 0
+    print("yooooooooooo")
 
 
 #perserve button pressed as session variable

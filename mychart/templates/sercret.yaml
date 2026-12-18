@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-secret
+type: Opaque
+data:
+  #host: db
+  #user: postgres
+  #password: secret
+  #dbname: postgres
+  #port: 5432
+  host: ZGI=
+  user: cG9zdGdyZXM=
+  password: c2VjcmV0
+  dbname: NTQzMg==
+  port: NTQzMg==
