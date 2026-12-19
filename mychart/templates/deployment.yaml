@@ -14,6 +14,8 @@ spec:
       labels:
         app: {{.Values.appName}}
     spec:
+      
+              
       containers:
       - name: app
         image: {{.Values.image}}
@@ -22,7 +24,7 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
         - name: use_db
-          value: "False"
+          value: "True"
         - name: PYTHONUNBUFFERED
           value: "1"
 
@@ -50,3 +52,4 @@ spec:
             secretKeyRef:
               name: postgres-secret
               key: port
+      

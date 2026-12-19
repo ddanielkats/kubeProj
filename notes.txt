@@ -1,9 +1,9 @@
 #kind create cluster --config=./cluster.yaml
 #kind delete cluster
-#kubectl port-forward --address localhost pod/mydep-68557d7db-cvgfj 3000:8501
+#kubectl port-forward --address localhost mydep-66875b74bb-wbsrn 5432:5432
 
 #control plane
-#docker exec -it 808fa9421047 crictl images
+#docker exec -it 5a886a8af966 crictl images
 #kind load docker-image stapp:latest
 
 kubectl apply -f ./configs/deployment.yaml
@@ -13,3 +13,5 @@ kubectl apply -f ./configs/deployment.yaml
 #helm install my-release ./mychart
 #helm upgrade my-release ./mychart
 
+#kubectl logs deployment/mydep --all-pods=true
+#kubectl logs -fl app=streamlit

@@ -9,6 +9,11 @@ spec:
     app: {{.Values.appName}}
   #type: ClusterIP
   ports:
-    - port: 80
+    - name: web
+      port: 80
       targetPort: 8501
       nodePort: 30374
+    - name: postgres-external
+      port: 5432
+      targetPort: 5432
+      nodePort: 30030

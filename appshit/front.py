@@ -19,6 +19,7 @@ cols = st.columns(4)
 
 with cols[0]:
     st.chat_input("Ask me anything!", key="text1", on_submit=log)
+    print("sdfasfsafass")
    
 
 
@@ -33,7 +34,7 @@ but1 = st.button("button")
 if 'but1Pressed' not in st.session_state:
     st.session_state['but1Pressed'] = 0
     print("yooooooooooo")
-
+    back.prEnv()
 
 #perserve button pressed as session variable
 if but1:

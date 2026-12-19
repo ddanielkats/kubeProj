@@ -1,5 +1,8 @@
 appName: streamlit
 
-containerPath: ./vol/data_test:/var/lib/postgresql/data
+
 image: docker.io/library/stapp:latest
 #image: stapp:latest
+db:
+  mountPath: ./data
+  nodePath: /var/lib/postgresql/data

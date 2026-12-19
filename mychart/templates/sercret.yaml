@@ -7,10 +7,10 @@ data:
   #host: db
   #user: postgres
   #password: secret
-  #dbname: postgres
+  #dbname: myDB
   #port: 5432
   host: ZGI=
   user: cG9zdGdyZXM=
   password: c2VjcmV0
-  dbname: NTQzMg==
+  dbname: bXlEQg==
   port: NTQzMg==
