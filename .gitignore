@@ -9,7 +9,7 @@ vol/data_test/
 .vscode/
 data
 data_test/*
-
+data/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

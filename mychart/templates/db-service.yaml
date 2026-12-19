@@ -4,7 +4,7 @@ metadata:
   name: db-service
 spec:
   type: NodePort
-  #clusterIP: 10.96.0.10
+  clusterIP: 10.96.92.26
   selector:
     db: postgres-db
     #podname: db
