@@ -14,8 +14,6 @@ spec:
       labels:
         app: {{.Values.appName}}
     spec:
-      
-              
       containers:
       - name: app
         image: {{.Values.image}}
@@ -52,4 +50,10 @@ spec:
             secretKeyRef:
               name: postgres-secret
               key: port
+        
+        - name: user
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: user
       

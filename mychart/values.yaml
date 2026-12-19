@@ -1,5 +1,5 @@
 appName: streamlit
-
+dbName: postgres-db
 
 image: docker.io/library/stapp:latest
 #image: stapp:latest

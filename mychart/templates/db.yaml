@@ -1,42 +1,35 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: v1
+kind: Pod
 metadata:
   name: db
+  labels:
+    db: postgres-db
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: {{ .Values.appName }}
-  template:
-    metadata:
-      labels:
-        app: {{ .Values.appName }}
-    spec:
-      containers:
-        - name: postgres-db
-          image: postgres:16
-          ports:
-            - containerPort: 5432
-          env:
-            - name: POSTGRES_PASSWORD
-              value: secret
-            - name: POSTGRES_DB
-              value: myDB
-            # - name: POSTGRES_PASSWORD
-            #   valueFrom:
-            #     secretKeyRef:
-            #       name: postgres-secret
-            #       key: password
-            # - name: POSTGRES_DB
-            #   valueFrom:
-            #     secretKeyRef:
-            #       name: postgres-secret
-            #       key: dbname
-          volumeMounts:
-            - name: db-storage
-              mountPath: {{ .Values.db.nodePath }}
-      volumes:
+  containers:
+    - name: postgres-db-cont
+      image: postgres:16
+      ports:
+        - containerPort: 5432
+      env:
+        - name: POSTGRES_PASSWORD
+          value: secret
+        - name: POSTGRES_DB
+          value: myDB
+        # - name: POSTGRES_PASSWORD
+        #   valueFrom:
+        #     secretKeyRef:
+        #       name: postgres-secret
+        #       key: password
+        # - name: POSTGRES_DB
+        #   valueFrom:
+        #     secretKeyRef:
+        #       name: postgres-secret
+        #       key: dbname
+      volumeMounts:
         - name: db-storage
-          hostPath:
-            path: {{ .Values.db.nodePath }}
-            type: Directory
+          mountPath: {{ .Values.db.nodePath }}
+  volumes:
+    - name: db-storage
+      hostPath:
+        path: {{ .Values.db.nodePath }}
+        type: Directory

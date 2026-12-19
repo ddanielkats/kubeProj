@@ -1,18 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: service
+  name: db-service
 spec:
   type: NodePort
   #clusterIP: 10.96.0.10
   selector:
-    app: {{.Values.appName}}
+    db: postgres-db
+    #podname: db
   #type: ClusterIP
   ports:
-    - name: web
-      port: 80
-      targetPort: 8501
-      nodePort: 30374
     - name: postgres-external
       port: 5432
       targetPort: 5432
